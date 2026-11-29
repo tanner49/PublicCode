@@ -17,8 +17,26 @@ def project_champions(snapshot, schedule):
     teams = {t['team']: t for t in snapshot['teams'] if t['classification'] == 'fbs'}
     table = {name: dict(team=name, wins=0, losses=0, ties=0) for name in teams}
     results = []
+    # The reviewed 2026 schedule uses Week 14 neutral-site Power Four games
+    # for conference championships. These must not count as regular standings
+    # games or push their own participants out of the projected title matchup.
+    title_games = {}
+    for g in schedule:
+        home, away = g['HomeTeam'], g['AwayTeam']
+        if (int(g['Season']) == 2026 and g['SeasonType'] == 'regular'
+                and int(g['Week']) == 14 and truth(g.get('NeutralSite'))
+                and truth(g.get('ConferenceGame')) and home in teams and away in teams
+                and teams[home]['conference'] in POWER
+                and teams[home]['conference'] == teams[away]['conference']):
+            conference = teams[home]['conference']
+            if conference in title_games:
+                raise ValueError(f'Multiple scheduled championship games: {conference}')
+            title_games[conference] = g
+    title_ids = {g['Id'] for g in title_games.values()}
     for g in schedule:
         if int(g['Season']) != snapshot['season'] or g['SeasonType'] != 'regular' or not truth(g.get('ConferenceGame')):
+            continue
+        if g['Id'] in title_ids:
             continue
         home, away = g['HomeTeam'], g['AwayTeam']
         if home not in teams or away not in teams: continue
@@ -55,9 +73,26 @@ def project_champions(snapshot, schedule):
             else: tied = order_teams(tied)
             if len(tied) > 1: ties.append(dict(teams=[t['team'] for t in tied],method='head-to-head' if head_to_head else 'model rating'))
             ordered.extend(tied)
-        finalists = ordered[:2]
+        title = title_games.get(conference) if snapshot['week'] >= 14 else None
+        finalists = [teams[title['HomeTeam']], teams[title['AwayTeam']]] if title else ordered[:2]
         champ = order_teams(finalists)[0] # neutral-field championship, current model strength
-        champions[conference] = dict(team=champ['team'],finalists=[t['team'] for t in finalists],standings=[dict(table[t['team']], rating=t['rating']) for t in ordered],tiebreaks=ties)
+        title_detail = None
+        if title:
+            actual = (int(title['Week']) < snapshot['week'] and truth(title['Completed'])
+                      and str(title['HomePoints']).strip() and str(title['AwayPoints']).strip())
+            if actual:
+                margin = int(title['HomePoints']) - int(title['AwayPoints'])
+                if margin == 0:
+                    raise ValueError(f'Championship game cannot be tied: {title["Id"]}')
+                champ = teams[title['HomeTeam'] if margin > 0 else title['AwayTeam']]
+            else:
+                margin = finalists[0]['rating'] - finalists[1]['rating']
+            title_detail = dict(id=title['Id'],home=title['HomeTeam'],away=title['AwayTeam'],
+                                projected=not bool(actual),homeMargin=margin)
+        champions[conference] = dict(team=champ['team'],finalists=[t['team'] for t in finalists],
+            standings=[dict(table[t['team']], rating=t['rating']) for t in ordered],tiebreaks=ties,
+            selection='scheduled championship matchup' if title else 'projected regular-season standings',
+            titleGame=title_detail)
     return champions, results
 
 def select_field(snapshot, champions):
@@ -81,7 +116,7 @@ def build_playoff(snapshot, schedule):
     field = select_field(snapshot, champions)
     return dict(season=snapshot['season'],week=snapshot['week'],throughWeek=snapshot['throughWeek'],field=field,conferenceChampions=champions,conferenceResults=results,
         rulesSource=RULES_URL,
-        method='Current Prove It ratings stand in for committee rankings. Predict remaining regular-season conference games at current ratings plus 3 home points, neutral zero, keeping completed results through this snapshot. Top two by projected conference winning percentage reach each Power Four title game; two-team ties use head-to-head when available, other ties use model rating (not all official conference tiebreakers). Higher-rated finalist wins a neutral title game. Four Power Four champions and the top-rated Group of Six team receive bids; Notre Dame is protected if model top 12. Fill to 12 by model rating, then seed by rating, with top four byes. Bracket winners use home +3 in round one, neutral thereafter. Ratings are held fixed; not a forecast of committee decisions or updated final-season ratings.')
+        method='Current Prove It ratings stand in for committee rankings. Predict remaining regular-season conference games at current ratings plus 3 home points, neutral zero, keeping completed results through this snapshot. Exclude scheduled 2026 Week 14 neutral-site Power Four title games from regular standings. From Week 14 publication, use their scheduled participants and, in later snapshots, their completed results. Otherwise select the top two by projected conference winning percentage; two-team ties use head-to-head when available, other ties use model rating (not all official conference tiebreakers). Higher-rated finalist wins a projected neutral title game. Four Power Four champions and the top-rated Group of Six team receive bids; Notre Dame is protected if model top 12. Fill to 12 by model rating, then seed by rating, with top four byes. Bracket winners use home +3 in round one, neutral thereafter. Ratings are held fixed; not a forecast of committee decisions or updated final-season ratings.')
 
 def render_playoff(snapshot, site, folder):
     from PIL import Image, ImageDraw

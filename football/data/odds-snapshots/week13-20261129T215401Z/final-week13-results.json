@@ -1,0 +1,554 @@
+[
+  {
+    "id": "401866470",
+    "home": "Eastern Michigan",
+    "away": "Kent State",
+    "homePoints": 17,
+    "awayPoints": 12,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401866471",
+    "home": "Western Michigan",
+    "away": "Miami (OH)",
+    "homePoints": 24,
+    "awayPoints": 28,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856879",
+    "home": "Texas Tech",
+    "away": "TCU",
+    "homePoints": 48,
+    "awayPoints": 27,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856762",
+    "home": "Ole Miss",
+    "away": "Mississippi State",
+    "homePoints": 41,
+    "awayPoints": 17,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401862840",
+    "home": "UTSA",
+    "away": "Tulsa",
+    "homePoints": 28,
+    "awayPoints": 22,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401866472",
+    "home": "Akron",
+    "away": "Buffalo",
+    "homePoints": 9,
+    "awayPoints": 17,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401866473",
+    "home": "Ohio",
+    "away": "Toledo",
+    "homePoints": 31,
+    "awayPoints": 34,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858536",
+    "home": "Iowa",
+    "away": "Nebraska",
+    "homePoints": 31,
+    "awayPoints": 7,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401869930",
+    "home": "South Alabama",
+    "away": "App State",
+    "homePoints": 20,
+    "awayPoints": 13,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856759",
+    "home": "Florida State",
+    "away": "Florida",
+    "homePoints": 10,
+    "awayPoints": 26,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401862838",
+    "home": "Memphis",
+    "away": "Temple",
+    "homePoints": 31,
+    "awayPoints": 35,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401864549",
+    "home": "San Jos\u00e9 State",
+    "away": "North Dakota State",
+    "homePoints": 31,
+    "awayPoints": 38,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401864546",
+    "home": "New Mexico",
+    "away": "Air Force",
+    "homePoints": 42,
+    "awayPoints": 19,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856756",
+    "home": "Texas A&M",
+    "away": "Texas",
+    "homePoints": 6,
+    "awayPoints": 16,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858544",
+    "home": "Wisconsin",
+    "away": "Minnesota",
+    "homePoints": 28,
+    "awayPoints": 5,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856880",
+    "home": "Utah",
+    "away": "West Virginia",
+    "homePoints": 52,
+    "awayPoints": 28,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858314",
+    "home": "Syracuse",
+    "away": "Notre Dame",
+    "homePoints": 17,
+    "awayPoints": 52,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858311",
+    "home": "Miami",
+    "away": "Boston College",
+    "homePoints": 45,
+    "awayPoints": 11,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856761",
+    "home": "Kentucky",
+    "away": "Louisville",
+    "homePoints": 24,
+    "awayPoints": 21,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858540",
+    "home": "Ohio State",
+    "away": "Michigan",
+    "homePoints": 45,
+    "awayPoints": 0,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858313",
+    "home": "North Carolina",
+    "away": "NC State",
+    "homePoints": 35,
+    "awayPoints": 6,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401861969",
+    "home": "Wyoming",
+    "away": "UConn",
+    "homePoints": 10,
+    "awayPoints": 17,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401862842",
+    "home": "Charlotte",
+    "away": "Navy",
+    "homePoints": 26,
+    "awayPoints": 28,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401866474",
+    "home": "Ball State",
+    "away": "Central Michigan",
+    "homePoints": 10,
+    "awayPoints": 17,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401869954",
+    "home": "Georgia Southern",
+    "away": "Louisiana Tech",
+    "homePoints": 41,
+    "awayPoints": 3,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858537",
+    "home": "Northwestern",
+    "away": "Illinois",
+    "homePoints": 31,
+    "awayPoints": 17,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856758",
+    "home": "Arkansas",
+    "away": "LSU",
+    "homePoints": 10,
+    "awayPoints": 25,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401862837",
+    "home": "East Carolina",
+    "away": "Florida Atlantic",
+    "homePoints": 16,
+    "awayPoints": 42,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401870804",
+    "home": "Western Kentucky",
+    "away": "Kennesaw State",
+    "homePoints": 31,
+    "awayPoints": 35,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401871102",
+    "home": "UL Monroe",
+    "away": "Marshall",
+    "homePoints": 17,
+    "awayPoints": 27,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401871103",
+    "home": "Old Dominion",
+    "away": "Southern Miss",
+    "homePoints": 10,
+    "awayPoints": 27,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856875",
+    "home": "Colorado",
+    "away": "UCF",
+    "homePoints": 47,
+    "awayPoints": 28,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856878",
+    "home": "Iowa State",
+    "away": "Kansas State",
+    "homePoints": 38,
+    "awayPoints": 20,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401862841",
+    "home": "Rice",
+    "away": "Army",
+    "homePoints": 17,
+    "awayPoints": 35,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401869947",
+    "home": "James Madison",
+    "away": "Coastal Carolina",
+    "homePoints": 66,
+    "awayPoints": 10,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401869959",
+    "home": "Georgia State",
+    "away": "Louisiana",
+    "homePoints": 38,
+    "awayPoints": 40,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401871063",
+    "home": "Missouri State",
+    "away": "Liberty",
+    "homePoints": 29,
+    "awayPoints": 52,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401871082",
+    "home": "Florida International",
+    "away": "Sam Houston",
+    "homePoints": 28,
+    "awayPoints": 16,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401871083",
+    "home": "Middle Tennessee",
+    "away": "New Mexico State",
+    "homePoints": 49,
+    "awayPoints": 35,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858317",
+    "home": "Virginia Tech",
+    "away": "Virginia",
+    "homePoints": 13,
+    "awayPoints": 37,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401869939",
+    "home": "Arkansas State",
+    "away": "Troy",
+    "homePoints": 21,
+    "awayPoints": 7,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856764",
+    "home": "Clemson",
+    "away": "South Carolina",
+    "homePoints": 21,
+    "awayPoints": 17,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856760",
+    "home": "Georgia",
+    "away": "Georgia Tech",
+    "homePoints": 63,
+    "awayPoints": 0,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858312",
+    "home": "Wake Forest",
+    "away": "Duke",
+    "homePoints": 31,
+    "awayPoints": 7,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858543",
+    "home": "UCLA",
+    "away": "USC",
+    "homePoints": 10,
+    "awayPoints": 45,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856876",
+    "home": "BYU",
+    "away": "Cincinnati",
+    "homePoints": 42,
+    "awayPoints": 10,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858316",
+    "home": "Stanford",
+    "away": "SMU",
+    "homePoints": 35,
+    "awayPoints": 34,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858539",
+    "home": "Maryland",
+    "away": "Penn State",
+    "homePoints": 26,
+    "awayPoints": 27,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401862839",
+    "home": "South Florida",
+    "away": "Tulane",
+    "homePoints": 34,
+    "awayPoints": 24,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401864550",
+    "home": "Northern Illinois",
+    "away": "UTEP",
+    "homePoints": 31,
+    "awayPoints": 24,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401866475",
+    "home": "Bowling Green",
+    "away": "Massachusetts",
+    "homePoints": 13,
+    "awayPoints": 16,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401871062",
+    "home": "Delaware",
+    "away": "Jacksonville State",
+    "homePoints": 14,
+    "awayPoints": 28,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401862843",
+    "home": "North Texas",
+    "away": "UAB",
+    "homePoints": 23,
+    "awayPoints": 8,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856763",
+    "home": "Missouri",
+    "away": "Oklahoma",
+    "homePoints": 31,
+    "awayPoints": 34,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858542",
+    "home": "Rutgers",
+    "away": "Michigan State",
+    "homePoints": 21,
+    "awayPoints": 25,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401860926",
+    "home": "Colorado State",
+    "away": "Boise State",
+    "homePoints": 28,
+    "awayPoints": 49,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856877",
+    "home": "Oklahoma State",
+    "away": "Kansas",
+    "homePoints": 49,
+    "awayPoints": 47,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401860929",
+    "home": "Washington State",
+    "away": "San Diego State",
+    "homePoints": 20,
+    "awayPoints": 14,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856765",
+    "home": "Vanderbilt",
+    "away": "Tennessee",
+    "homePoints": 12,
+    "awayPoints": 26,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858538",
+    "home": "Indiana",
+    "away": "Purdue",
+    "homePoints": 41,
+    "awayPoints": 14,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856757",
+    "home": "Alabama",
+    "away": "Auburn",
+    "homePoints": 23,
+    "awayPoints": 30,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858541",
+    "home": "Oregon",
+    "away": "Washington",
+    "homePoints": 27,
+    "awayPoints": 33,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401858315",
+    "home": "California",
+    "away": "Pittsburgh",
+    "homePoints": 41,
+    "awayPoints": 17,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856873",
+    "home": "Arizona",
+    "away": "Arizona State",
+    "homePoints": 42,
+    "awayPoints": 21,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401864548",
+    "home": "UNLV",
+    "away": "Nevada",
+    "homePoints": 34,
+    "awayPoints": 14,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401856874",
+    "home": "Houston",
+    "away": "Baylor",
+    "homePoints": 30,
+    "awayPoints": 27,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401860928",
+    "home": "Utah State",
+    "away": "Texas State",
+    "homePoints": 37,
+    "awayPoints": 31,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401860927",
+    "home": "Fresno State",
+    "away": "Oregon State",
+    "homePoints": 10,
+    "awayPoints": 38,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  },
+  {
+    "id": "401864547",
+    "home": "Hawai'i",
+    "away": "Sacramento State",
+    "homePoints": 16,
+    "awayPoints": 13,
+    "verifiedAgainst": "data/raw/2026/week-14.csv"
+  }
+]

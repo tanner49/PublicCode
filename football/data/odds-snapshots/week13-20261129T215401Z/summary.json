@@ -1,0 +1,18 @@
+{
+  "season": 2026,
+  "week": 13,
+  "source": "Retrospective explicit DraftKings closing spreads via ESPN; not a pregame line lock.",
+  "forecast": "Frozen Week13 publication; results throughWeek12; home adjustment+3 except neutral; displayed half-point predictions.",
+  "games": 69,
+  "wins": 37,
+  "losses": 28,
+  "pushes": 2,
+  "passes": 2,
+  "winPercentage": 56.92307692307692,
+  "hypotheticalRiskPerBet": 110,
+  "hypotheticalProfitPerWin": 100,
+  "hypotheticalNet": 620,
+  "hypotheticalTotalRisk": 7370,
+  "forecastSha256": "908f4616ba24f568695d8176b7d525d727f4ba5e03f8fcdaf0adbb0a182461cf",
+  "rawSourceSha256": "cd0bd405edd57e78bb9eca7b174a935fc27afec0cf97a88bd68ee530aca63670"
+}

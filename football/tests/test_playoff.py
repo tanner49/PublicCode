@@ -43,5 +43,33 @@ class PlayoffTests(unittest.TestCase):
     def test_unknown_season_requires_review(self):
         self.snapshot['season']=2027
         with self.assertRaises(ValueError):build_playoff(self.snapshot,[])
+    def championship_schedule(self):
+        teams=[];games=[]
+        for c in POWER:
+            teams += [team(f'{c} {name}',rating,c) for name,rating in [('A',30),('B',20),('C',10)]]
+            for i,(h,a) in enumerate([('A','B'),('A','C'),('B','C')]):
+                games.append(dict(Id=f'{c}-regular-{i}',Season='2026',SeasonType='regular',ConferenceGame='true',
+                    HomeTeam=f'{c} {h}',AwayTeam=f'{c} {a}',Week='13',Completed='true',
+                    HomePoints='20',AwayPoints='10',NeutralSite='false'))
+            games.append(dict(Id=f'{c}-title',Season='2026',SeasonType='regular',ConferenceGame='true',
+                HomeTeam=f'{c} B',AwayTeam=f'{c} C',Week='14',Completed='true',
+                HomePoints='0',AwayPoints='99',NeutralSite='true'))
+        return dict(season=2026,week=14,throughWeek=13,teams=teams),games
+    def test_scheduled_title_participants_override_simplified_standings(self):
+        snapshot,games=self.championship_schedule()
+        champs,results=project_champions(snapshot,games)
+        self.assertEqual(len(results),12)
+        for c in POWER:
+            self.assertEqual(champs[c]['finalists'],[f'{c} B',f'{c} C'])
+            self.assertEqual(champs[c]['team'],f'{c} B')
+            self.assertTrue(champs[c]['titleGame']['projected'])
+            self.assertEqual([(r['wins'],r['losses']) for r in champs[c]['standings']],[(2,0),(1,1),(0,2)])
+    def test_completed_title_supplies_actual_champion_without_changing_standings(self):
+        snapshot,games=self.championship_schedule();snapshot['week']=15
+        champs,_=project_champions(snapshot,games)
+        for c in POWER:
+            self.assertEqual(champs[c]['team'],f'{c} C')
+            self.assertFalse(champs[c]['titleGame']['projected'])
+            self.assertEqual(champs[c]['standings'][0]['wins'],2)
 
 if __name__=='__main__':unittest.main()

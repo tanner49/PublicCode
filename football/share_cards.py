@@ -167,9 +167,15 @@ def publish_share_cards(data_directory):
             playoff_version = hashlib.sha256((data_directory / entry['path']).read_bytes()
                 + (Path(__file__).parent / 'playoff.py').read_bytes()
                 + raw_path.read_bytes() + (site / 'logos/index.json').read_bytes()).hexdigest()[:12]
-            if entry.get('playoff', {}).get('version') != playoff_version or not (folder / 'playoff.png').exists():
+            saved_playoff = entry.get('playoff', {})
+            missing_playoff = not (folder / 'playoff.png').exists() or not (folder / 'playoff.json').exists()
+            if missing_playoff or (entry == entries[-1] and saved_playoff.get('version') != playoff_version):
                 render_playoff(snapshot, site, folder)
-            entry['playoff'] = {'path': (folder / 'playoff.json').relative_to(site).as_posix(), 'version': playoff_version}
+                entry['playoff'] = {'path': (folder / 'playoff.json').relative_to(site).as_posix(), 'version': playoff_version}
+            elif not saved_playoff:
+                entry['playoff'] = {'path': (folder / 'playoff.json').relative_to(site).as_posix(),
+                    'version': hashlib.sha256((folder / 'playoff.json').read_bytes()
+                        + (folder / 'playoff.png').read_bytes()).hexdigest()[:12]}
         if entry == entries[-1]:
             from conference_charts import main as render_conferences
             conference_folder = folder / 'conferences'

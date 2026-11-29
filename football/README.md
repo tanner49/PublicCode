@@ -155,3 +155,9 @@ Week 12 uses the unchanged November 16 cumulative export in data/raw/2026/week-1
 Week 13 uses the unchanged November 22 cumulative export in data/raw/2026/week-13.csv, with completed results through Week 12. Prior remains zero, with halftime1.25, win bonus 2.75, and home advantage 3 unchanged. Ratings, predictions, graphics and playoff projections are refreshed; previous snapshots remain intact.
 
 The local home/away analysis in analysis/home_away_2026.py applies this one current rating vector to all earlier final margins, including the standard 3-point venue adjustment. It compares average actual-minus-predicted final margin at home versus away, excludes neutral sites, and requires at least three games at each venue. Main graphics use FBS opponents; an all-opponent sensitivity table is also saved. These are descriptive in-sample splits, not chronological prediction accuracy or causal venue-effect estimates.
+
+## Week 14 publication
+
+Week 14 uses the unchanged November 29 export in `data/raw/2026/week-14.csv`, including all 69 completed Week 13 FBS-involving games and 3,746 completed games overall. No previously published games were removed or had their final scores changed. Prior remains zero, with halftime1.25, win bonus 2.75 and home advantage 3 unchanged. Ratings, championship-week predictions, social graphics and the playoff bracket are refreshed. Historical snapshots and graphics remain intact.
+
+From championship week, playoff projections honor the scheduled Power Four title-game participants rather than choosing a new pair from simplified standings. In the 2026 export, these are Week 14 neutral-site conference games; they are excluded from regular-season standings. Completed title games supply the actual champion in later publications. Earlier published bracket assets remain unchanged.
