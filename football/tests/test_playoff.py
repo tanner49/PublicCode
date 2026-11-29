@@ -71,5 +71,15 @@ class PlayoffTests(unittest.TestCase):
             self.assertEqual(champs[c]['team'],f'{c} C')
             self.assertFalse(champs[c]['titleGame']['projected'])
             self.assertEqual(champs[c]['standings'][0]['wins'],2)
+    def test_export_labels_championships_as_nonconference_games(self):
+        snapshot,games=self.championship_schedule()
+        for g in games:
+            if g['Week']=='14':
+                g['ConferenceGame']='false';g['Notes']='Sponsored Conference Championship'
+        champs,results=project_champions(snapshot,games)
+        for c in POWER:
+            self.assertEqual(champs[c]['finalists'],[f'{c} B',f'{c} C'])
+            self.assertEqual(champs[c]['selection'],'scheduled championship matchup')
+        self.assertEqual(len(results),12)
 
 if __name__=='__main__':unittest.main()

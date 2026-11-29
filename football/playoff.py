@@ -25,7 +25,8 @@ def project_champions(snapshot, schedule):
         home, away = g['HomeTeam'], g['AwayTeam']
         if (int(g['Season']) == 2026 and g['SeasonType'] == 'regular'
                 and int(g['Week']) == 14 and truth(g.get('NeutralSite'))
-                and truth(g.get('ConferenceGame')) and home in teams and away in teams
+                and ('championship' in g.get('Notes', '').lower() or truth(g.get('ConferenceGame')))
+                and home in teams and away in teams
                 and teams[home]['conference'] in POWER
                 and teams[home]['conference'] == teams[away]['conference']):
             conference = teams[home]['conference']
