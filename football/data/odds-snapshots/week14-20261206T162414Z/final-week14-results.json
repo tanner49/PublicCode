@@ -1,0 +1,102 @@
+[
+  {
+    "id": "401869535",
+    "home": "Liberty",
+    "away": "Jacksonville State",
+    "homePoints": 17,
+    "awayPoints": 20,
+    "neutral": false,
+    "forecastBasis": "published Week14 fixture",
+    "fixtureOrientationChanged": false
+  },
+  {
+    "id": "401869546",
+    "home": "Georgia Southern",
+    "away": "Louisiana Tech",
+    "homePoints": 41,
+    "awayPoints": 17,
+    "neutral": false,
+    "forecastBasis": "published Week14 fixture",
+    "fixtureOrientationChanged": false
+  },
+  {
+    "id": "401869533",
+    "home": "Utah",
+    "away": "Texas Tech",
+    "homePoints": 34,
+    "awayPoints": 33,
+    "neutral": true,
+    "forecastBasis": "published Week14 fixture",
+    "fixtureOrientationChanged": false
+  },
+  {
+    "id": "401869542",
+    "home": "Boise State",
+    "away": "San Diego State",
+    "homePoints": 28,
+    "awayPoints": 17,
+    "neutral": false,
+    "forecastBasis": "published Week14 fixture",
+    "fixtureOrientationChanged": false
+  },
+  {
+    "id": "401874049",
+    "home": "New Mexico",
+    "away": "North Dakota State",
+    "homePoints": 30,
+    "awayPoints": 27,
+    "neutral": false,
+    "forecastBasis": "reconstructed from frozen Week14 ratings; fixture absent from published schedule",
+    "fixtureOrientationChanged": false
+  },
+  {
+    "id": "401858318",
+    "home": "Miami",
+    "away": "Wake Forest",
+    "homePoints": 31,
+    "awayPoints": 34,
+    "neutral": true,
+    "forecastBasis": "published Week14 fixture",
+    "fixtureOrientationChanged": false
+  },
+  {
+    "id": "401869536",
+    "home": "Buffalo",
+    "away": "Toledo",
+    "homePoints": 16,
+    "awayPoints": 17,
+    "neutral": true,
+    "forecastBasis": "published Week14 fixture",
+    "fixtureOrientationChanged": false
+  },
+  {
+    "id": "401869545",
+    "home": "Georgia",
+    "away": "Texas",
+    "homePoints": 34,
+    "awayPoints": 17,
+    "neutral": true,
+    "forecastBasis": "published Week14 fixture",
+    "fixtureOrientationChanged": false
+  },
+  {
+    "id": "401869534",
+    "home": "Indiana",
+    "away": "UCLA",
+    "homePoints": 31,
+    "awayPoints": 21,
+    "neutral": true,
+    "forecastBasis": "published Week14 fixture",
+    "fixtureOrientationChanged": true
+  },
+  {
+    "id": "401869532",
+    "home": "UTSA",
+    "away": "North Texas",
+    "homePoints": 39,
+    "awayPoints": 38,
+    "neutral": false,
+    "forecastBasis": "published Week14 fixture",
+    "fixtureOrientationChanged": false
+  }
+]

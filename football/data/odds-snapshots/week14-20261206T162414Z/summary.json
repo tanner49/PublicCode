@@ -1,0 +1,25 @@
+{
+  "season": 2026,
+  "week": 14,
+  "source": "Retrospective explicit DraftKings closing spreads via ESPN; not a pregame line lock.",
+  "forecast": "Frozen Week14 snapshot, throughWeek13; +3 home except neutral; half-point display rounding. Neutral Indiana/UCLA home designation reversed since fixture export; prediction sign aligned to final orientation.",
+  "games": 10,
+  "wins": 6,
+  "losses": 4,
+  "pushes": 0,
+  "passes": 0,
+  "winPercentage": 60.0,
+  "publishedFixtureRecord": {
+    "W": 5,
+    "L": 4
+  },
+  "reconstructedFixtures": [
+    "401874049"
+  ],
+  "hypotheticalRiskPerBet": 110,
+  "hypotheticalProfitPerWin": 100,
+  "hypotheticalNet": 160,
+  "hypotheticalTotalRisk": 1100,
+  "forecastSha256": "f478d98a22467cb0ca313c3c8435b923574ee2d2997e6a0860b5bd2c9b3c1d7b",
+  "rawSourceSha256": "c4d4983646e4195e663ef48ec78cae061e1f80c3357de3feedef488d681a1571"
+}

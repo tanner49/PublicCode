@@ -161,3 +161,9 @@ The local home/away analysis in analysis/home_away_2026.py applies this one curr
 Week 14 uses the unchanged November 29 export in `data/raw/2026/week-14.csv`, including all 69 completed Week 13 FBS-involving games and 3,746 completed games overall. No previously published games were removed or had their final scores changed. Prior remains zero, with halftime1.25, win bonus 2.75 and home advantage 3 unchanged. Ratings, championship-week predictions, social graphics and the playoff bracket are refreshed. Historical snapshots and graphics remain intact.
 
 From championship week, playoff projections honor the scheduled Power Four title-game participants rather than choosing a new pair from simplified standings. In the 2026 export, these are Week 14 neutral-site conference games; they are excluded from regular-season standings. Completed title games supply the actual champion in later publications. Earlier published bracket assets remain unchanged.
+
+## Week 15 publication — conference championships
+
+Week 15 uses the unchanged December 6 export in `data/raw/2026/week-15.csv`, with completed results through Week 14 and all ten FBS conference championships. The fit includes 3,778 games and 714 teams, including 138 FBS teams. Prior remains zero, with halftime1.25, win bonus 2.75 and home advantage 3 unchanged. Previous weekly outputs and graphics are preserved. The bracket uses the actual Power Four champions: Georgia, Indiana, Utah and Wake Forest. Army–Navy is the next FBS fixture supplied by the export.
+
+The export removed Week 1 King's–Wilkes (`401908201`), previously listed as a 0–7 result. ESPN independently marks it canceled; verification is saved in `data/corrections/2026-week15-removed-game-401908201.json`. Reproduce with `--allow-removed-game 401908201`. No earlier snapshot is rewritten.
