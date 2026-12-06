@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import re
+from datetime import datetime
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -84,15 +85,26 @@ def render_cards(snapshot, site):
         return g['homeEdge'] + (policy['homeAdvantage'] if active and not g['neutral'] else 0)
     fixtures = [g for g in fixtures if g['homeEdge'] is not None and math.floor(abs(forecast(g)) * 2 + .5) / 2 <= 10]
     fixtures.sort(key=lambda g: (-(ratings[g['home']] + ratings[g['away']]), g['date'], g['id']))
-    image, draw = canvas(snapshot, 'THE GAMES TO WATCH.', 'Top FBS matchups | Predicted margins of 10 points or less')
+    from playoff import official_first_round
+    playoff_fixtures = official_first_round(snapshot)
+    if playoff_fixtures:
+        fixtures = playoff_fixtures
+    subtitle = ('CFP First Round | December 18–19 | Prove It predictions' if playoff_fixtures
+                else 'Top FBS matchups | Predicted margins of 10 points or less')
+    image, draw = canvas(snapshot, 'THE GAMES TO WATCH.', subtitle)
     for i, game in enumerate(fixtures[:5]):
         y = 218 + i * 66
         draw.line((42, y + 54, 1158, y + 54), fill='#334c3b')
         text(draw, (45, y), f'{i+1:02}', 40, LIME, True)
         matchup = f"{game['away']} {'vs.' if game['neutral'] else 'at'} {game['home']}"
+        if playoff_fixtures:
+            matchup = f"#{game['awaySeed']} {game['away']} at #{game['homeSeed']} {game['home']}"
         logo_badge(image, site, logos, game['away'], 108, y, 42)
         logo_badge(image, site, logos, game['home'], 157, y, 42)
         text(draw, (214, y), matchup, 35, bold=True, width=590)
+        if playoff_fixtures:
+            kickoff = datetime.fromisoformat(game['date'])
+            text(draw, (214, y + 34), kickoff.strftime('%a, %b %d · %I:%M %p ET').replace(' 0', ' '), 19, MUTED)
         margin = forecast(game)
         points = math.floor(abs(margin) * 2 + .5) / 2
         line = "Pick’em" if not points else f"{game['home'] if margin > 0 else game['away']} −{points:.1f}"
@@ -172,6 +184,8 @@ def publish_share_cards(data_directory):
             if missing_playoff or (entry == entries[-1] and saved_playoff.get('version') != playoff_version):
                 render_playoff(snapshot, site, folder)
                 entry['playoff'] = {'path': (folder / 'playoff.json').relative_to(site).as_posix(), 'version': playoff_version}
+                if snapshot['week'] >= 15:
+                    entry['playoff']['official'] = True
             elif not saved_playoff:
                 entry['playoff'] = {'path': (folder / 'playoff.json').relative_to(site).as_posix(),
                     'version': hashlib.sha256((folder / 'playoff.json').read_bytes()

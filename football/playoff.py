@@ -9,6 +9,28 @@ from ratings import truth, read_csv
 POWER = ('ACC', 'Big Ten', 'Big 12', 'SEC')
 GROUP = ('American Athletic', 'Conference USA', 'Mid-American', 'Mountain West', 'Pac-12', 'Sun Belt')
 RULES_URL = 'https://collegefootballplayoff.com/sports/2024/5/29/12-team-format'
+SELECTION_URL = 'https://collegefootballplayoff.com/news/2026/12/6/rankings'
+SCHEDULE_URL = 'https://www.ncaa.com/news/football/article/2026-12-06/2026-27-college-football-playoff-schedule-dates-tv-channel-sites'
+CFP_SEEDS = ('Georgia', 'Utah', 'Notre Dame', 'Wake Forest', 'Texas', 'Tennessee',
+             'Miami', 'BYU', 'Indiana', 'Texas Tech', 'Iowa', 'Boise State')
+CFP_PATHS = ((8, 9, 1), (5, 12, 4), (7, 10, 2), (6, 11, 3))
+CFP_KICKOFFS = {8: '2026-12-18T20:00:00-05:00', 6: '2026-12-19T12:00:00-05:00',
+                5: '2026-12-19T15:30:00-05:00', 7: '2026-12-19T19:30:00-05:00'}
+CFP_BOWLS = {1: 'Peach Bowl', 2: 'Fiesta Bowl', 3: 'Cotton Bowl', 4: 'Rose Bowl'}
+
+
+def official_first_round(snapshot):
+    if snapshot['season'] != 2026 or snapshot['week'] < 15:
+        return []
+    ratings = {t['team']: t['rating'] for t in snapshot['teams']}
+    games = []
+    for home_seed, away_seed, bye_seed in CFP_PATHS:
+        home, away = CFP_SEEDS[home_seed - 1], CFP_SEEDS[away_seed - 1]
+        games.append(dict(home=home, away=away, homeSeed=home_seed, awaySeed=away_seed,
+                          nextSeed=bye_seed, quarterfinalBowl=CFP_BOWLS[bye_seed],
+                          date=CFP_KICKOFFS[home_seed], neutral=False,
+                          homeEdge=round(ratings[home] - ratings[away], 2)))
+    return sorted(games, key=lambda game: game['date'])
 
 def order_teams(teams):
     return sorted(teams, key=lambda t: (-t['rating'], t['team']))
@@ -115,9 +137,20 @@ def build_playoff(snapshot, schedule):
     if snapshot['season'] != 2026: raise ValueError('Verify CFP rules before enabling another season')
     champions, results = project_champions(snapshot, schedule)
     field = select_field(snapshot, champions)
-    return dict(season=snapshot['season'],week=snapshot['week'],throughWeek=snapshot['throughWeek'],field=field,conferenceChampions=champions,conferenceResults=results,
+    audit = dict(season=snapshot['season'],week=snapshot['week'],throughWeek=snapshot['throughWeek'],field=field,conferenceChampions=champions,conferenceResults=results,
         rulesSource=RULES_URL,
         method='Current Prove It ratings stand in for committee rankings. Predict remaining regular-season conference games at current ratings plus 3 home points, neutral zero, keeping completed results through this snapshot. Exclude scheduled 2026 Week 14 neutral-site Power Four title games from regular standings. From Week 14 publication, use their scheduled participants and, in later snapshots, their completed results. Otherwise select the top two by projected conference winning percentage; two-team ties use head-to-head when available, other ties use model rating (not all official conference tiebreakers). Higher-rated finalist wins a projected neutral title game. Four Power Four champions and the top-rated Group of Six team receive bids; Notre Dame is protected if model top 12. Fill to 12 by model rating, then seed by rating, with top four byes. Bracket winners use home +3 in round one, neutral thereafter. Ratings are held fixed; not a forecast of committee decisions or updated final-season ratings.')
+
+    first_round = official_first_round(snapshot)
+    if first_round:
+        teams = {t['team']: t for t in snapshot['teams']}
+        audit.update(field=[dict(teams[name], seed=seed, modelRank=teams[name]['divisionRank'])
+                            for seed, name in enumerate(CFP_SEEDS, 1)],
+                     official=True, selectionSource=SELECTION_URL, scheduleSource=SCHEDULE_URL,
+                     firstRound=first_round,
+                     method='Official CFP field, seeds and bracket paths. Prove It projects advancement using the selected ratings, with +3 for first-round hosts and neutral sites thereafter.')
+    return audit
+
 
 def render_playoff(snapshot, site, folder):
     from PIL import Image, ImageDraw
@@ -132,7 +165,9 @@ def render_playoff(snapshot, site, folder):
     text(draw,(42,29),'THE “PROVE IT” RANKINGS',23,LIME,True)
     text(draw,(1158,29),f"{snapshot['season']}  ·  WEEK {snapshot['week']}",25,LIME,True,anchor='rt')
     text(draw,(40,68),'THE PLAYOFF PICTURE.',78,bold=True,width=1115)
-    text(draw,(43,157),'Projected conference champs. Automatic bids. A path to the title.',25,MUTED)
+    official = audit.get('official', False)
+    subtitle = 'Official CFP bracket | Prove It picks to advance' if official else 'Projected conference champs. Automatic bids. A path to the title.'
+    text(draw,(43,157),subtitle,25,MUTED)
     columns=[42,328,614,900];width=258
     for x,label in zip(columns,['FIRST ROUND','QUARTERFINALS','SEMIFINALS','CHAMPIONSHIP']):text(draw,(x,205),label,22,LIME,True)
     field={t['seed']:t for t in audit['field']};rounds=[]
@@ -153,13 +188,14 @@ def render_playoff(snapshot, site, folder):
         mid=(x1+x2)//2;draw.line([(x1,y1),(mid,y1),(mid,y2),(x2,y2)],fill='#69836d',width=2)
     ys=[284,414,544,674]
     # Fixed CFP paths: 8/9 -> 1; 5/12 -> 4; 7/10 -> 2; 6/11 -> 3.
-    pairs=[(8,9,1),(5,12,4),(7,10,2),(6,11,3)];first=[];quarters=[]
-    for y,(high,low,bye) in zip(ys,pairs):
+    first=[];quarters=[]
+    for y,(high,low,bye) in zip(ys,CFP_PATHS):
         text(draw,(columns[0]+width//2,y-56),'HIGHER SEED HOSTS',14,MUTED,anchor='mt')
         first.append(box(columns[0],y,field[high],field[low],True))
         link(columns[0]+width,y,columns[1],y)
         quarters.append(box(columns[1],y,field[bye],first[-1]))
-        text(draw,(columns[1]+width//2,y-56),f'SEED {bye} · FIRST-ROUND BYE',14,MUTED,anchor='mt')
+        label = CFP_BOWLS[bye].upper() if official else f'SEED {bye} · FIRST-ROUND BYE'
+        text(draw,(columns[1]+width//2,y-56),label,14,MUTED,anchor='mt')
     semi_y=[349,609];semis=[]
     for i,y in enumerate(semi_y):
         for q in (2*i,2*i+1):link(columns[1]+width,ys[q],columns[2],y)
@@ -171,9 +207,12 @@ def render_playoff(snapshot, site, folder):
     logo_badge(image,site,logos,champion['team'],columns[3]+97,586,64)
     text(draw,(columns[3]+width//2,667),champion['team'],30,bold=True,width=width,anchor='mt')
     champions=' · '.join(f"{c}: {audit['conferenceChampions'][c]['team']}" for c in POWER)
-    text(draw,(42,747),'PROJECTED CHAMPS  '+champions,20,MUTED,width=1116)
-    group=next(t for t in audit['field'] if t['bid']=='Group of Six bid')
-    text(draw,(42,775),f"GROUP OF SIX  {group['team']} (model #{group['modelRank']})  ·  Highlighted teams advance in our model",20,LIME,width=1116)
+    text(draw,(42,747),('CONFERENCE CHAMPS  ' if official else 'PROJECTED CHAMPS  ')+champions,20,MUTED,width=1116)
+    if official:
+        text(draw,(42,775),'Official field announced Dec. 6  ·  Highlights show Prove It picks',20,LIME,width=1116)
+    else:
+        group=next(t for t in audit['field'] if t['bid']=='Group of Six bid')
+        text(draw,(42,775),f"GROUP OF SIX  {group['team']} (model #{group['modelRank']})  ·  Highlighted teams advance in our model",20,LIME,width=1116)
     draw.line((42,808,1158,808),fill='#47604e')
     text(draw,(42,824),'COLLEGE FOOTBALL',20,LIME,True)
     text(draw,(1158,824),f"Results through Week {snapshot['throughWeek']} · Model projection",20,PAPER,anchor='rt')
