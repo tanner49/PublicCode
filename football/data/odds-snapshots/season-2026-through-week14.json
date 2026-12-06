@@ -1,0 +1,102 @@
+{
+  "basis": "Continuity ledger: retrospective home-adjusted Weeks4-6, as used in prior cumulative season reports; frozen weekly forecasts Weeks7-14. Closing/current quote conventions vary by archived week. Includes one reconstructed missing Week14 fixture from frozen pre-week ratings. Not a uniformly pregame-locked betting record.",
+  "weekly": [
+    {
+      "week": 4,
+      "W": 32,
+      "L": 28,
+      "P": 0,
+      "PASS": 2,
+      "basis": "Retrospective home-adjusted early-season study"
+    },
+    {
+      "week": 5,
+      "W": 32,
+      "L": 24,
+      "P": 1,
+      "PASS": 2,
+      "basis": "Retrospective home-adjusted early-season study"
+    },
+    {
+      "week": 6,
+      "W": 28,
+      "L": 28,
+      "P": 0,
+      "PASS": 2,
+      "basis": "Retrospective home-adjusted early-season study"
+    },
+    {
+      "week": 7,
+      "W": 25,
+      "L": 35,
+      "P": 2,
+      "PASS": 0,
+      "basis": "PublicCode\\football\\data\\odds-snapshots\\week07-20261018T040020Z"
+    },
+    {
+      "week": 8,
+      "W": 20,
+      "L": 35,
+      "P": 0,
+      "PASS": 1,
+      "basis": "PublicCode\\football\\data\\odds-snapshots\\week08-20261025T210303Z"
+    },
+    {
+      "week": 9,
+      "W": 21,
+      "L": 30,
+      "P": 2,
+      "PASS": 3,
+      "basis": "PublicCode\\football\\data\\odds-snapshots\\week09-20261101T213854Z"
+    },
+    {
+      "week": 10,
+      "W": 26,
+      "L": 37,
+      "P": 0,
+      "PASS": 0,
+      "basis": "PublicCode\\football\\data\\odds-snapshots\\week10-20261110T155353Z"
+    },
+    {
+      "week": 11,
+      "W": 33,
+      "L": 30,
+      "P": 1,
+      "PASS": 3,
+      "basis": "PublicCode\\football\\data\\odds-snapshots\\week11-20261117T024511Z"
+    },
+    {
+      "week": 12,
+      "W": 30,
+      "L": 37,
+      "P": 0,
+      "PASS": 3,
+      "basis": "PublicCode\\football\\data\\odds-snapshots\\week12-20261123T192027Z"
+    },
+    {
+      "week": 13,
+      "W": 37,
+      "L": 28,
+      "P": 2,
+      "PASS": 2,
+      "basis": "PublicCode\\football\\data\\odds-snapshots\\week13-20261129T215401Z"
+    },
+    {
+      "week": 14,
+      "W": 6,
+      "L": 4,
+      "P": 0,
+      "PASS": 0,
+      "basis": "PublicCode\\football\\data\\odds-snapshots\\week14-20261206T162414Z"
+    }
+  ],
+  "totals": {
+    "W": 290,
+    "L": 316,
+    "P": 8,
+    "PASS": 18
+  },
+  "winPercentage": 47.85478547854785,
+  "profitAt110Risk": -5760,
+  "totalRisk": 67540
+}
