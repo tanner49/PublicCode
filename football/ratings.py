@@ -55,13 +55,14 @@ def truth(value):
     return str(value).strip().lower() in {"true", "1"}
 
 
-def select_games(rows, season, through_week):
+def select_games(rows, season, through_week, *, include_postseason=False):
     games, seen = [], set()
+    season_types = {"regular", "postseason"} if include_postseason else {"regular"}
     required = {"Id", "Season", "Week", "Completed", "SeasonType", "HomeTeam", "AwayTeam", "HomePoints", "AwayPoints"}
     if not rows or not required.issubset(rows[0]):
         raise ValueError("CSV is empty or missing required columns: " + ", ".join(sorted(required)))
     for row in rows:
-        if int(row["Season"]) != season or int(row["Week"]) > through_week or row["SeasonType"] != "regular" or not truth(row["Completed"]):
+        if int(row["Season"]) != season or int(row["Week"]) > through_week or row["SeasonType"] not in season_types or not truth(row["Completed"]):
             continue
         if not row["HomePoints"].strip() or not row["AwayPoints"].strip():
             continue  # Preserve the notebook's exclusion of unscored completed games.
@@ -111,8 +112,9 @@ def solve(games, priors, prior_weight=PRIOR_WEIGHT, margin_model='cap28', home_a
     return dict(zip(teams, map(float, ratings)))
 
 
-def build_snapshot(rows, season, week, priors, source_hash, prior_weight=PRIOR_WEIGHT, margin_model='cap28', home_advantage=0):
-    games = select_games(rows, season, week - 1)
+def build_snapshot(rows, season, week, priors, source_hash, prior_weight=PRIOR_WEIGHT, margin_model='cap28', home_advantage=0, *, include_postseason=False):
+    games = select_games(rows, season, week - 1, include_postseason=include_postseason)
+    season_types = {"regular", "postseason"} if include_postseason else {"regular"}
     ratings = solve(games, priors, prior_weight=prior_weight, margin_model=margin_model, home_advantage=home_advantage)
     teams = {name: {"team": name, "rating": round(rating, 6), "classification": "unknown", "conference": "Independent", "wins": 0, "losses": 0, "ties": 0, "games": []} for name, rating in ratings.items()}
     for game in sorted(games, key=lambda g: (g["StartDate"], g["Id"])):
@@ -137,11 +139,11 @@ def build_snapshot(rows, season, week, priors, source_hash, prior_weight=PRIOR_W
         team["scheduleStrength"] = round(sum(ratings[g["opponent"]] for g in team["games"]) / len(team["games"]), 6)
     fixtures = []
     for row in rows:
-        if int(row["Season"]) == season and int(row["Week"]) == week and row["SeasonType"] == "regular" and not truth(row["Completed"]):
+        if int(row["Season"]) == season and int(row["Week"]) == week and row["SeasonType"] in season_types and not truth(row["Completed"]):
             home, away = row["HomeTeam"], row["AwayTeam"]
             fixtures.append({"id": row["Id"], "home": home, "away": away, "date": row["StartDate"], "neutral": truth(row.get("NeutralSite")), "classification": row.get("HomeClassification", "unknown"), "awayClassification": row.get("AwayClassification", "unknown"), "homeEdge": round(ratings[home] - ratings[away], 2) if home in ratings and away in ratings else None})
-    excluded = [r["Id"] for r in rows if int(r["Season"]) == season and int(r["Week"]) < week and r["SeasonType"] == "regular" and truth(r["Completed"]) and (not r["HomePoints"].strip() or not r["AwayPoints"].strip())]
-    return {"season": season, "week": week, "throughWeek": week - 1, "gameCount": len(games), "excludedMissingScores": excluded, "latestGameDate": max(g["StartDate"] for g in games), "sourceSha256": source_hash, "model": {"marginCap": 28, **({"marginModel": margin_model, "halftimeMultiplier": 1.25, "halftimeLeadMinimum": 21, "finalWinMinimum": 10, "halftimeCreditCap": 56} if margin_model != "cap28" else {}), "winnerBonus": BONUS, "priorWeight": prior_weight, "priorSeason": season - 1, "homeAdvantage": home_advantage}, "teams": ordered, "fixtures": sorted(fixtures, key=lambda g: (g["date"], g["id"]))}
+    excluded = [r["Id"] for r in rows if int(r["Season"]) == season and int(r["Week"]) < week and r["SeasonType"] in season_types and truth(r["Completed"]) and (not r["HomePoints"].strip() or not r["AwayPoints"].strip())]
+    return {"season": season, "week": week, "throughWeek": week - 1, "gameCount": len(games), "excludedMissingScores": excluded, "latestGameDate": max(g["StartDate"] for g in games), "sourceSha256": source_hash, "model": {"marginCap": 28, **({"includePostseason": True} if include_postseason else {}), **({"marginModel": margin_model, "halftimeMultiplier": 1.25, "halftimeLeadMinimum": 21, "finalWinMinimum": 10, "halftimeCreditCap": 56} if margin_model != "cap28" else {}), "winnerBonus": BONUS, "priorWeight": prior_weight, "priorSeason": season - 1, "homeAdvantage": home_advantage}, "teams": ordered, "fixtures": sorted(fixtures, key=lambda g: (g["date"], g["id"]))}
 
 
 def write_json(path, value):
@@ -156,6 +158,7 @@ def main():
     parser.add_argument("--week", type=int, required=True, help="Publication week; includes completed games through week minus one")
     parser.add_argument("--prior-weight", type=float, default=0.4, help="Prior-game weight for this snapshot only; set explicitly for each publication")
     parser.add_argument("--margin-model", choices=["cap28", "halftime1.25"], default="halftime1.25")
+    parser.add_argument("--include-postseason", action="store_true", help="Include postseason games in the publication week numbering used by the input")
     parser.add_argument("--home-advantage", type=float, default=3.0, help="Home advantage removed from training targets")
     parser.add_argument("--allow-removed-game", action="append", default=[], help="Verified canceled/invalid game ID removed from the export; repeat per ID")
     parser.add_argument("--priors", type=Path, help="Prior-season CSV with Team and MasseyRating")
@@ -180,7 +183,7 @@ def main():
     priors = {r["Team"]: float(r["MasseyRating"]) for r in read_csv(prior_path)}
     if not all(math.isfinite(value) for value in priors.values()):
         raise ValueError("Prior ratings must be finite")
-    snapshot = build_snapshot(read_csv(args.input), args.season, args.week, priors, hashlib.sha256(args.input.read_bytes()).hexdigest(), prior_weight=args.prior_weight, margin_model=args.margin_model, home_advantage=args.home_advantage)
+    snapshot = build_snapshot(read_csv(args.input), args.season, args.week, priors, hashlib.sha256(args.input.read_bytes()).hexdigest(), prior_weight=args.prior_weight, margin_model=args.margin_model, home_advantage=args.home_advantage, include_postseason=args.include_postseason)
     previous_path = args.site / f"{args.season}/week-{args.week-1:02}.json"
     if previous_path.exists():
         previous = json.loads(previous_path.read_text(encoding="utf-8"))

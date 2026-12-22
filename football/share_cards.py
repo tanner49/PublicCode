@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -85,11 +85,13 @@ def render_cards(snapshot, site):
         return g['homeEdge'] + (policy['homeAdvantage'] if active and not g['neutral'] else 0)
     fixtures = [g for g in fixtures if g['homeEdge'] is not None and math.floor(abs(forecast(g)) * 2 + .5) / 2 <= 10]
     fixtures.sort(key=lambda g: (-(ratings[g['home']] + ratings[g['away']]), g['date'], g['id']))
-    from playoff import official_first_round
-    playoff_fixtures = official_first_round(snapshot)
+    from playoff import official_first_round, official_quarterfinals
+    quarterfinals = official_quarterfinals(snapshot)
+    playoff_fixtures = quarterfinals or [g for g in official_first_round(snapshot) if 'winner' not in g]
     if playoff_fixtures:
         fixtures = playoff_fixtures
-    subtitle = ('CFP First Round | December 18–19 | Prove It predictions' if playoff_fixtures
+    subtitle = ('CFP Quarterfinals | December 30–January 1 | Prove It predictions' if quarterfinals
+                else 'CFP First Round | December 18–19 | Prove It predictions' if playoff_fixtures
                 else 'Top FBS matchups | Predicted margins of 10 points or less')
     image, draw = canvas(snapshot, 'THE GAMES TO WATCH.', subtitle)
     for i, game in enumerate(fixtures[:5]):
@@ -98,12 +100,14 @@ def render_cards(snapshot, site):
         text(draw, (45, y), f'{i+1:02}', 40, LIME, True)
         matchup = f"{game['away']} {'vs.' if game['neutral'] else 'at'} {game['home']}"
         if playoff_fixtures:
-            matchup = f"#{game['awaySeed']} {game['away']} at #{game['homeSeed']} {game['home']}"
+            venue = 'vs.' if game['neutral'] else 'at'
+            matchup = f"#{game['awaySeed']} {game['away']} {venue} #{game['homeSeed']} {game['home']}"
         logo_badge(image, site, logos, game['away'], 108, y, 42)
         logo_badge(image, site, logos, game['home'], 157, y, 42)
         text(draw, (214, y), matchup, 35, bold=True, width=590)
         if playoff_fixtures:
-            kickoff = datetime.fromisoformat(game['date'])
+            kickoff = datetime.fromisoformat(game['date'].replace('Z', '+00:00'))
+            kickoff = kickoff.astimezone(timezone(timedelta(hours=-5)))
             text(draw, (214, y + 34), kickoff.strftime('%a, %b %d · %I:%M %p ET').replace(' 0', ' '), 19, MUTED)
         margin = forecast(game)
         points = math.floor(abs(margin) * 2 + .5) / 2

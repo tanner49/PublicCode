@@ -17,20 +17,37 @@ CFP_PATHS = ((8, 9, 1), (5, 12, 4), (7, 10, 2), (6, 11, 3))
 CFP_KICKOFFS = {8: '2026-12-18T20:00:00-05:00', 6: '2026-12-19T12:00:00-05:00',
                 5: '2026-12-19T15:30:00-05:00', 7: '2026-12-19T19:30:00-05:00'}
 CFP_BOWLS = {1: 'Peach Bowl', 2: 'Fiesta Bowl', 3: 'Cotton Bowl', 4: 'Rose Bowl'}
+CFP_FIRST_ROUND_IDS = {8: '401874295', 6: '401874296', 5: '401874297', 7: '401874298'}
+CFP_QUARTERFINAL_IDS = {'401874299', '401874320', '401874342', '401874321'}
 
 
 def official_first_round(snapshot):
     if snapshot['season'] != 2026 or snapshot['week'] < 15:
         return []
-    ratings = {t['team']: t['rating'] for t in snapshot['teams']}
+    teams = {t['team']: t for t in snapshot['teams']}
     games = []
     for home_seed, away_seed, bye_seed in CFP_PATHS:
         home, away = CFP_SEEDS[home_seed - 1], CFP_SEEDS[away_seed - 1]
-        games.append(dict(home=home, away=away, homeSeed=home_seed, awaySeed=away_seed,
-                          nextSeed=bye_seed, quarterfinalBowl=CFP_BOWLS[bye_seed],
-                          date=CFP_KICKOFFS[home_seed], neutral=False,
-                          homeEdge=round(ratings[home] - ratings[away], 2)))
+        game = dict(home=home, away=away, homeSeed=home_seed, awaySeed=away_seed,
+                    nextSeed=bye_seed, quarterfinalBowl=CFP_BOWLS[bye_seed],
+                    date=CFP_KICKOFFS[home_seed], neutral=False,
+                    homeEdge=round(teams[home]['rating'] - teams[away]['rating'], 2))
+        result = next((r for r in teams[home]['games']
+                       if r['id'] == CFP_FIRST_ROUND_IDS[home_seed] and r['opponent'] == away), None)
+        if result:
+            game.update(homeScore=result['scored'], awayScore=result['allowed'],
+                        winner=away if result['result'] == 'L' else home)
+        games.append(game)
     return sorted(games, key=lambda game: game['date'])
+
+
+def official_quarterfinals(snapshot):
+    if snapshot['season'] != 2026:
+        return []
+    seeds = {name: seed for seed, name in enumerate(CFP_SEEDS, 1)}
+    return sorted((dict(game, homeSeed=seeds[game['home']], awaySeed=seeds[game['away']])
+                   for game in snapshot['fixtures'] if game['id'] in CFP_QUARTERFINAL_IDS),
+                  key=lambda game: game['date'])
 
 def order_teams(teams):
     return sorted(teams, key=lambda t: (-t['rating'], t['team']))
@@ -147,8 +164,8 @@ def build_playoff(snapshot, schedule):
         audit.update(field=[dict(teams[name], seed=seed, modelRank=teams[name]['divisionRank'])
                             for seed, name in enumerate(CFP_SEEDS, 1)],
                      official=True, selectionSource=SELECTION_URL, scheduleSource=SCHEDULE_URL,
-                     firstRound=first_round,
-                     method='Official CFP field, seeds and bracket paths. Prove It projects advancement using the selected ratings, with +3 for first-round hosts and neutral sites thereafter.')
+                     firstRound=first_round, quarterfinals=official_quarterfinals(snapshot),
+                     method='Official CFP field, seeds and bracket paths. First-round finals advance the actual winners when available. Prove It projects the remaining games using the selected ratings, with +3 for first-round hosts and neutral sites thereafter.')
     return audit
 
 
@@ -166,23 +183,31 @@ def render_playoff(snapshot, site, folder):
     text(draw,(1158,29),f"{snapshot['season']}  ·  WEEK {snapshot['week']}",25,LIME,True,anchor='rt')
     text(draw,(40,68),'THE PLAYOFF PICTURE.',78,bold=True,width=1115)
     official = audit.get('official', False)
-    subtitle = 'Official CFP bracket | Prove It picks to advance' if official else 'Projected conference champs. Automatic bids. A path to the title.'
+    finals = {g['homeSeed']: g for g in audit.get('firstRound', []) if 'winner' in g}
+    subtitle = 'First-round finals | Prove It projections for remaining games' if finals else (
+        'Official CFP bracket | Prove It picks to advance' if official else
+        'Projected conference champs. Automatic bids. A path to the title.')
     text(draw,(43,157),subtitle,25,MUTED)
     columns=[42,328,614,900];width=258
     for x,label in zip(columns,['FIRST ROUND','QUARTERFINALS','SEMIFINALS','CHAMPIONSHIP']):text(draw,(x,205),label,22,LIME,True)
     field={t['seed']:t for t in audit['field']};rounds=[]
     def winner(a,b,home=False):return a if a['rating']+(3 if home else 0)>=b['rating'] else b
-    def box(x,y,a,b,home=False):
-        win=winner(a,b,home);draw.rounded_rectangle((x,y-40,x+width,y+40),radius=8,fill='#243c2e')
+    def box(x,y,a,b,home=False,final=None):
+        win = (a if a['team'] == final['winner'] else b) if final else winner(a,b,home)
+        draw.rounded_rectangle((x,y-40,x+width,y+40),radius=8,fill='#243c2e')
         for j,t in enumerate([a,b]):
             yy=y-33+j*39;selected=t['team']==win['team'];color=PAPER if selected else MUTED
             text(draw,(x+8,yy+4),t['seed'],24,LIME if selected else MUTED,True)
             logo_badge(image,site,logos,t['team'],x+38,yy,32)
-            text(draw,(x+79,yy+2),t['team'],25,color,selected,width=width-87)
+            text(draw,(x+79,yy+2),t['team'],25,color,selected,width=width-(120 if final else 87))
+            if final:
+                score = final['homeScore'] if j == 0 else final['awayScore']
+                text(draw,(x+width-10,yy+3),score,24,color,True,anchor='rt')
         draw.line((x,y+1,x+width,y+1),fill='#334c3b')
         # Thin accent identifies the model's projected advancing team.
         draw.rounded_rectangle((x,y-38 if win is a else y+2,x+3,y-3 if win is a else y+37),radius=1,fill=LIME)
-        rounds.append(dict(home=a['team'],away=b['team'],winner=win['team'],neutral=not home))
+        if not final:
+            rounds.append(dict(home=a['team'],away=b['team'],winner=win['team'],neutral=not home))
         return win
     def link(x1,y1,x2,y2):
         mid=(x1+x2)//2;draw.line([(x1,y1),(mid,y1),(mid,y2),(x2,y2)],fill='#69836d',width=2)
@@ -190,8 +215,8 @@ def render_playoff(snapshot, site, folder):
     # Fixed CFP paths: 8/9 -> 1; 5/12 -> 4; 7/10 -> 2; 6/11 -> 3.
     first=[];quarters=[]
     for y,(high,low,bye) in zip(ys,CFP_PATHS):
-        text(draw,(columns[0]+width//2,y-56),'HIGHER SEED HOSTS',14,MUTED,anchor='mt')
-        first.append(box(columns[0],y,field[high],field[low],True))
+        text(draw,(columns[0]+width//2,y-56),'FINAL' if high in finals else 'HIGHER SEED HOSTS',14,MUTED,anchor='mt')
+        first.append(box(columns[0],y,field[high],field[low],True,finals.get(high)))
         link(columns[0]+width,y,columns[1],y)
         quarters.append(box(columns[1],y,field[bye],first[-1]))
         label = CFP_BOWLS[bye].upper() if official else f'SEED {bye} · FIRST-ROUND BYE'
@@ -209,7 +234,8 @@ def render_playoff(snapshot, site, folder):
     champions=' · '.join(f"{c}: {audit['conferenceChampions'][c]['team']}" for c in POWER)
     text(draw,(42,747),('CONFERENCE CHAMPS  ' if official else 'PROJECTED CHAMPS  ')+champions,20,MUTED,width=1116)
     if official:
-        text(draw,(42,775),'Official field announced Dec. 6  ·  Highlights show Prove It picks',20,LIME,width=1116)
+        note = 'First-round scores are final  ·  Later rounds show Prove It picks' if finals else 'Official field announced Dec. 6  ·  Highlights show Prove It picks'
+        text(draw,(42,775),note,20,LIME,width=1116)
     else:
         group=next(t for t in audit['field'] if t['bid']=='Group of Six bid')
         text(draw,(42,775),f"GROUP OF SIX  {group['team']} (model #{group['modelRank']})  ·  Highlighted teams advance in our model",20,LIME,width=1116)

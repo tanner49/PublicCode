@@ -167,3 +167,9 @@ From championship week, playoff projections honor the scheduled Power Four title
 Week 15 uses the unchanged December 6 export in `data/raw/2026/week-15.csv`, with completed results through Week 14 and all ten FBS conference championships. The fit includes 3,778 games and 714 teams, including 138 FBS teams. Prior remains zero, with halftime1.25, win bonus 2.75 and home advantage 3 unchanged. Previous weekly outputs and graphics are preserved. The bracket uses the actual Power Four champions: Georgia, Indiana, Utah and Wake Forest. Army–Navy is the next FBS fixture supplied by the export.
 
 The export removed Week 1 King's–Wilkes (`401908201`), previously listed as a 0–7 result. ESPN independently marks it canceled; verification is saved in `data/corrections/2026-week15-removed-game-401908201.json`. Reproduce with `--allow-removed-game 401908201`. No earlier snapshot is rewritten.
+
+## Week 16 publication — CFP first round and early bowls
+
+The Week 16 input extends the Week 15 export with ESPN's final Army–Navy result, the Celebration Bowl, seven FBS bowls, and all four CFP first-round games. The source audit in `data/corrections/2026-week16-postseason-source.json` records the scores, period scores, venue flags and status at capture. The completed additions use publication week 15, and the scheduled CFP quarterfinals use week 16. Bowl and playoff rows retain their postseason type.
+
+From the football directory, reproduce with `python ratings.py --input data/raw/2026/week-16.csv --season 2026 --week 16 --prior-weight 0 --margin-model halftime1.25 --home-advantage 3 --include-postseason`. The official first-round finals advance BYU, Iowa, Texas and Miami, and Games to Watch shows all four quarterfinals.
